@@ -52,7 +52,7 @@ npm run dev
 ```powershell
 docker restart review-app
 ```
-5. Development seed account: `demo@example.com` / `demodemo`.
+5. Development seed account: `demo@example.com` / `demo1234`.
 
 When changing `backend/docker/.env`, recreate the affected Compose service so it
 loads the new values; `docker restart` alone does not reread `.env`. Environment

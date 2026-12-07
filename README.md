@@ -1,4 +1,4 @@
-# net-be-reviews-service
+# be-reviews-service
 
 An application for managing categorized reviews and watchlists. Create categories (movies, series, books, games, POIs), add items to them, review items with a title, a 1–5 star rating and a short write-up, and keep a watchlist of things to review later.
 
@@ -48,7 +48,7 @@ The backend is split into `ReviewService.Domain` (entities and domain exceptions
 
 - **Backend:** ASP.NET Core 10, EF Core 10 (Npgsql), PostgreSQL 16, JWT Bearer, Swagger
 - **Frontend:** Next.js 16 (App Router), React 19, Tailwind CSS 4, NextAuth 4
-- **Tests:** xUnit, Moq, FluentAssertions, test-data builders, WebApplicationFactory (24 architecture + 347 unit + 150 integration = 521 tests; counts change as tests are added)
+- **Tests:** xUnit, Moq, FluentAssertions, test-data builders, WebApplicationFactory (24 architecture + 296 unit + 152 integration = 472 tests; counts change as tests are added)
 - **Infra:** Docker Compose (PostgreSQL + pgAdmin)
 
 ## Running locally
