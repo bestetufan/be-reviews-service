@@ -1,0 +1,84 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+#
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{230A548D-C608-481F-A4EA-5721FE1B551E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{E599EE71-72D4-482D-A2D8-DC1E0AE9274E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{3E301E29-C601-4C4B-B6BA-D395E9AE50EB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{EF9AE368-0C03-4AF4-A916-0A7C961E4F47}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{2B7890FF-58CE-4758-A94B-A22AD5B2D102}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docker", "docker", "{DC11D413-310F-4F65-807D-70FF923FE2EF}"
+	ProjectSection(SolutionItems) = preProject
+		docker\docker-compose.yml = docker\docker-compose.yml
+		docker\.dockerignore = docker\.dockerignore
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReviewService.Domain", "ReviewService.Domain\ReviewService.Domain.csproj", "{27905A37-0D90-406E-960A-2CA73D22FC04}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReviewService.Infrastructure", "ReviewService.Infrastructure\ReviewService.Infrastructure.csproj", "{E65FE58E-1359-4CD9-A490-4EF6FBDFB53E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReviewService.API", "ReviewService.API\ReviewService.API.csproj", "{544ECE91-9E74-426E-ACA5-EE38B1AEF2DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReviewService.Tests.Unit", "ReviewService.Tests.Unit\ReviewService.Tests.Unit.csproj", "{E6688D0D-02DD-48C1-A14A-D296BFE9EB58}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReviewService.Tests.Architecture", "ReviewService.Tests.Architecture\ReviewService.Tests.Architecture.csproj", "{5760BB67-A637-48A0-8E54-2C714E232EE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReviewService.Tests.Integration", "ReviewService.Tests.Integration\ReviewService.Tests.Integration.csproj", "{1EA6218E-7978-4AC1-90F4-0E77A238423F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{A364FA4D-7408-4CE3-ABA4-E88555720DB5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReviewService.Application", "ReviewService.Application\ReviewService.Application.csproj", "{6121003C-CAC3-4BCC-8B4B-C09F6B35DF91}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E599EE71-72D4-482D-A2D8-DC1E0AE9274E} = {230A548D-C608-481F-A4EA-5721FE1B551E}
+		{3E301E29-C601-4C4B-B6BA-D395E9AE50EB} = {230A548D-C608-481F-A4EA-5721FE1B551E}
+		{EF9AE368-0C03-4AF4-A916-0A7C961E4F47} = {230A548D-C608-481F-A4EA-5721FE1B551E}
+		{27905A37-0D90-406E-960A-2CA73D22FC04} = {E599EE71-72D4-482D-A2D8-DC1E0AE9274E}
+		{E65FE58E-1359-4CD9-A490-4EF6FBDFB53E} = {3E301E29-C601-4C4B-B6BA-D395E9AE50EB}
+		{544ECE91-9E74-426E-ACA5-EE38B1AEF2DE} = {EF9AE368-0C03-4AF4-A916-0A7C961E4F47}
+		{E6688D0D-02DD-48C1-A14A-D296BFE9EB58} = {2B7890FF-58CE-4758-A94B-A22AD5B2D102}
+		{5760BB67-A637-48A0-8E54-2C714E232EE3} = {2B7890FF-58CE-4758-A94B-A22AD5B2D102}
+		{1EA6218E-7978-4AC1-90F4-0E77A238423F} = {2B7890FF-58CE-4758-A94B-A22AD5B2D102}
+		{A364FA4D-7408-4CE3-ABA4-E88555720DB5} = {230A548D-C608-481F-A4EA-5721FE1B551E}
+		{6121003C-CAC3-4BCC-8B4B-C09F6B35DF91} = {A364FA4D-7408-4CE3-ABA4-E88555720DB5}
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{27905A37-0D90-406E-960A-2CA73D22FC04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27905A37-0D90-406E-960A-2CA73D22FC04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27905A37-0D90-406E-960A-2CA73D22FC04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27905A37-0D90-406E-960A-2CA73D22FC04}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E65FE58E-1359-4CD9-A490-4EF6FBDFB53E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E65FE58E-1359-4CD9-A490-4EF6FBDFB53E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E65FE58E-1359-4CD9-A490-4EF6FBDFB53E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E65FE58E-1359-4CD9-A490-4EF6FBDFB53E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{544ECE91-9E74-426E-ACA5-EE38B1AEF2DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{544ECE91-9E74-426E-ACA5-EE38B1AEF2DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{544ECE91-9E74-426E-ACA5-EE38B1AEF2DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{544ECE91-9E74-426E-ACA5-EE38B1AEF2DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E6688D0D-02DD-48C1-A14A-D296BFE9EB58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6688D0D-02DD-48C1-A14A-D296BFE9EB58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6688D0D-02DD-48C1-A14A-D296BFE9EB58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6688D0D-02DD-48C1-A14A-D296BFE9EB58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5760BB67-A637-48A0-8E54-2C714E232EE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5760BB67-A637-48A0-8E54-2C714E232EE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5760BB67-A637-48A0-8E54-2C714E232EE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5760BB67-A637-48A0-8E54-2C714E232EE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1EA6218E-7978-4AC1-90F4-0E77A238423F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EA6218E-7978-4AC1-90F4-0E77A238423F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EA6218E-7978-4AC1-90F4-0E77A238423F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EA6218E-7978-4AC1-90F4-0E77A238423F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6121003C-CAC3-4BCC-8B4B-C09F6B35DF91}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6121003C-CAC3-4BCC-8B4B-C09F6B35DF91}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6121003C-CAC3-4BCC-8B4B-C09F6B35DF91}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6121003C-CAC3-4BCC-8B4B-C09F6B35DF91}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

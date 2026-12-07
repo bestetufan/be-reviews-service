@@ -1,0 +1,29 @@
+<Project>
+
+  <!--
+    The compose API container builds the bind-mounted source tree. Without this
+    block it writes obj/ and bin/ back into the host checkout with Linux paths
+    (/src/..., /root/.nuget/packages/). An IDE on the host then evaluates those
+    files, cannot resolve a single reference and shows "has missing
+    dependencies" with every file red, while `dotnet build` still succeeds and
+    rewrites them again on its next run.
+
+    backend/docker/docker-compose.override.yml sets REVIEW_CONTAINER_BUILD=true
+    for the api service only, so the container keeps its intermediate and
+    output files in /build (a named volume) and the host tree stays untouched.
+    Nothing changes for a host build: the property is only read when the
+    environment variable is set.
+  -->
+  <PropertyGroup Condition="'$(REVIEW_CONTAINER_BUILD)' == 'true'">
+    <BaseIntermediateOutputPath>/build/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>/build/bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <!--
+      The SDK derives its default bin/obj excludes from the two properties above,
+      so moving them leaves the checkout's own obj/ and bin/ inside the compile
+      glob; their stale AssemblyInfo.cs then collides with the generated one
+      (CS0579). Keep excluding them explicitly.
+    -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);$(MSBuildProjectDirectory)/obj/**;$(MSBuildProjectDirectory)/bin/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+</Project>

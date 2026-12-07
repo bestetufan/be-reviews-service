@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes genre-row-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@theme {
+  --color-paper: #fbf7f0;
+  --color-paper-2: #f4ece0;
+  --color-ink: #1c1714;
+  --color-ink-2: #5a4e46;
+  --color-night: #141110;
+  --color-night-2: #1e1a18;
+  --color-edge: #e7dfd1;
+  --color-edge-dark: #2c2622;
+  --color-tomato: #e4572e;
+  --color-tomato-2: #fbe4dc;
+  --color-teal: #227f74;
+  --color-teal-lite: #7bd0c2;
+  --color-teal-2: #d8ece8;
+  --color-honey: #f2c14e;
+  --color-honey-2: #fbeecb;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 8% -12%, rgba(242, 193, 78, 0.28), transparent 42%),
+      radial-gradient(circle at 92% -6%, rgba(228, 87, 46, 0.16), transparent 38%);
+    background-repeat: no-repeat;
+  }
+
+  html.dark body {
+    @apply bg-night text-paper;
+    background-image:
+      radial-gradient(circle at 8% -12%, rgba(242, 193, 78, 0.1), transparent 42%),
+      radial-gradient(circle at 92% -6%, rgba(228, 87, 46, 0.12), transparent 38%);
+  }
+
+  ::selection {
+    @apply bg-honey text-ink;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-edge bg-white/85 shadow-[0_1px_2px_rgba(28,23,20,0.04),0_24px_48px_-40px_rgba(28,23,20,0.55)] dark:border-edge-dark dark:bg-night-2/90;
+  }
+
+  /* Floating menus need an opaque surface: the card background is translucent,
+     so the list underneath showed through the Sort and Filter panels. The
+     warmer paper tone also keeps a menu distinct from the white review cards. */
+  .popover {
+    @apply rounded-2xl border border-edge bg-paper-2 text-ink shadow-[0_18px_40px_-24px_rgba(28,23,20,0.6)] dark:border-edge-dark dark:bg-night dark:text-paper dark:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.85)];
+  }
+
+  /* Cover art on an item card: a tinted panel pinned to the right edge that
+     fades into the card on its left side. The mask, not an overlay, does the
+     fading, so the panel works on the translucent card background in both
+     themes. Tints are plain CSS, one class per palette, picked in
+     `components/ui/item-poster.tsx`. */
+  .poster {
+    @apply pointer-events-none absolute inset-y-0 right-0 overflow-hidden opacity-80 dark:opacity-45;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  }
+
+  .poster-card {
+    @apply inset-0 opacity-80 dark:opacity-45;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 68%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 68%);
+  }
+
+  .poster-0 {
+    background-image:
+      radial-gradient(circle at 84% 10%, var(--color-honey) 0%, transparent 58%),
+      linear-gradient(160deg, var(--color-tomato-2) 0%, var(--color-honey-2) 100%);
+  }
+
+  .poster-1 {
+    background-image:
+      radial-gradient(circle at 84% 10%, var(--color-teal-lite) 0%, transparent 58%),
+      linear-gradient(160deg, var(--color-teal-2) 0%, var(--color-honey-2) 100%);
+  }
+
+  .poster-2 {
+    background-image:
+      radial-gradient(circle at 84% 10%, var(--color-honey) 0%, transparent 58%),
+      linear-gradient(160deg, var(--color-honey-2) 0%, var(--color-teal-2) 100%);
+  }
+
+  .poster-3 {
+    background-image:
+      radial-gradient(circle at 84% 10%, var(--color-tomato) 0%, transparent 62%),
+      linear-gradient(160deg, var(--color-teal-2) 0%, var(--color-tomato-2) 100%);
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-edge bg-white px-4 py-2.5 text-base text-ink outline-none transition placeholder:text-ink-2/50 focus:border-teal focus:ring-2 focus:ring-teal/25 dark:border-edge-dark dark:bg-night dark:text-paper dark:placeholder:text-paper/40;
+  }
+
+  /* The drop-down of a native <select> is painted by the operating system, so
+     the highlighted option is the accent blue and ignores the palette.
+     `appearance: base-select` opts into the customizable select rendering,
+     where the picker is a real element that can take the theme colors.
+     Browsers without it keep the classic dropdown, hence the @supports guard. */
+  @supports (appearance: base-select) {
+    select.input {
+      appearance: base-select;
+      cursor: pointer;
+    }
+
+    select.input::picker(select) {
+      appearance: base-select;
+      margin-block: 0.4rem;
+      padding: 0.35rem;
+      border: 1px solid var(--color-edge);
+      border-radius: 1rem;
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+      box-shadow: 0 18px 40px -24px rgba(28, 23, 20, 0.6);
+    }
+
+    .dark select.input::picker(select) {
+      border-color: var(--color-edge-dark);
+      background: var(--color-night);
+      color: var(--color-paper);
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+    }
+
+    select.input::picker-icon {
+      color: var(--color-ink-2);
+    }
+
+    .dark select.input::picker-icon {
+      color: var(--color-paper);
+      opacity: 0.7;
+    }
+
+    select.input option {
+      border-radius: 0.6rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    select.input option:hover,
+    select.input option:focus-visible {
+      background: var(--color-honey-2);
+      color: var(--color-ink);
+    }
+
+    .dark select.input option:hover,
+    .dark select.input option:focus-visible {
+      background: var(--color-night-2);
+      color: var(--color-paper);
+    }
+
+    select.input option:checked {
+      background: var(--color-ink);
+      color: var(--color-paper);
+      font-weight: 600;
+    }
+
+    .dark select.input option:checked {
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-2 dark:text-paper/70;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-primary {
+    @apply bg-tomato text-white hover:bg-tomato/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tomato;
+  }
+
+  .btn-ghost {
+    @apply border border-edge bg-white/60 text-ink hover:border-ink/20 hover:bg-paper-2 dark:border-edge-dark dark:bg-night-2 dark:text-paper dark:hover:border-paper/25 dark:hover:bg-night;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-edge bg-white px-3 py-1 text-[0.7rem] font-bold tracking-wide uppercase text-ink-2 transition hover:border-ink/25 dark:border-edge-dark dark:bg-night-2 dark:text-paper/70 dark:hover:border-paper/30;
+  }
+
+  .chip-active {
+    @apply border-transparent bg-ink text-paper dark:bg-paper dark:text-ink;
+  }
+}

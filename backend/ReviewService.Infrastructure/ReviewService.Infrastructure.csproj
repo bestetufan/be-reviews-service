@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+        <PackageReference Include="MailKit" Version="4.18.2" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+        <!-- Npgsql 10.0.4 requires EF Core 10.0.15 or newer. Pin the relational
+             runtime to the same version so the provider, the runtime and the
+             design tooling share one floor. -->
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.15" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.15" />
+        <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+        <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
+        <!-- JwtTokenService signs tokens directly; the reference used to arrive
+             transitively through the unused SQL Server provider. 8.19.2 is the
+             version Microsoft.AspNetCore.Authentication.JwtBearer 10.0.15
+             resolves through Microsoft.IdentityModel.Protocols.OpenIdConnect. -->
+        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.19.2" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\ReviewService.Application\ReviewService.Application.csproj" />
+        <ProjectReference Include="..\ReviewService.Domain\ReviewService.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- The unit tests build PasswordService with a low bcrypt work factor
+             through its internal constructor; production always uses the
+             parameterless one. -->
+        <InternalsVisibleTo Include="ReviewService.Tests.Unit" />
+        <!-- The integration host overrides IPasswordService with the same low
+             factor, so the end-to-end suite does not spend a production-sized
+             bcrypt cost on every registration and sign-in. -->
+        <InternalsVisibleTo Include="ReviewService.Tests.Integration" />
+    </ItemGroup>
+
+</Project>

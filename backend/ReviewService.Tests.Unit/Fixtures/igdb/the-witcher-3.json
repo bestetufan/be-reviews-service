@@ -1,0 +1,171 @@
+[
+  {
+    "id": 1942,
+    "cover": {
+      "id": 480513,
+      "image_id": "coaarl"
+    },
+    "first_release_date": 1431993600,
+    "name": "The Witcher 3: Wild Hunt",
+    "total_rating_count": 5570
+  },
+  {
+    "id": 141472,
+    "cover": {
+      "id": 372851,
+      "image_id": "co7zoz"
+    },
+    "first_release_date": 1540512000,
+    "name": "The Witcher 3: Wild Hunt + Dark Souls III"
+  },
+  {
+    "id": 415005,
+    "cover": {
+      "id": 595561,
+      "image_id": "cocrjd"
+    },
+    "first_release_date": 1790640000,
+    "name": "The Witcher 3: Wild Hunt Remastered",
+    "total_rating_count": 23
+  },
+  {
+    "id": 22439,
+    "cover": {
+      "id": 89392,
+      "image_id": "co1wz4"
+    },
+    "first_release_date": 1472428800,
+    "name": "The Witcher 3: Wild Hunt - Game of the Year Edition",
+    "total_rating_count": 572,
+    "version_parent": 1942
+  },
+  {
+    "id": 13166,
+    "cover": {
+      "id": 121128,
+      "image_id": "co2lgo"
+    },
+    "first_release_date": 1464566400,
+    "name": "The Witcher 3: Wild Hunt - Blood and Wine",
+    "total_rating_count": 490
+  },
+  {
+    "id": 283715,
+    "cover": {
+      "id": 357620,
+      "image_id": "co7nxw"
+    },
+    "first_release_date": 1624579200,
+    "name": "The Witcher 3: Enhanced Edition - Redux"
+  },
+  {
+    "id": 403150,
+    "cover": {
+      "id": 565688,
+      "image_id": "coc4hk"
+    },
+    "first_release_date": 1830211200,
+    "name": "The Witcher 3: Wild Hunt - Songs of the Past"
+  },
+  {
+    "id": 12503,
+    "cover": {
+      "id": 84518,
+      "image_id": "co1t7q"
+    },
+    "first_release_date": 1444608000,
+    "name": "The Witcher 3: Wild Hunt - Hearts of Stone",
+    "total_rating_count": 563
+  },
+  {
+    "id": 119402,
+    "cover": {
+      "id": 272621,
+      "image_id": "co5uct"
+    },
+    "first_release_date": 1472428800,
+    "name": "The Witcher 3: Wild Hunt - Complete Edition",
+    "total_rating_count": 204,
+    "version_parent": 1942
+  },
+  {
+    "id": 44549,
+    "cover": {
+      "id": 121127,
+      "image_id": "co2lgn"
+    },
+    "first_release_date": 1434672000,
+    "name": "The Witcher 3: Wild Hunt - Collector\u0027s Edition",
+    "version_parent": 1942
+  },
+  {
+    "id": 170450,
+    "cover": {
+      "id": 262954,
+      "image_id": "co5mwa"
+    },
+    "first_release_date": 1433808000,
+    "name": "The Witcher 3: Wild Hunt - New Quest \u0027Fool\u0027s Gold\u0027",
+    "total_rating_count": 7
+  },
+  {
+    "id": 230102,
+    "cover": {
+      "id": 277635,
+      "image_id": "co5y83"
+    },
+    "first_release_date": 1670976000,
+    "name": "The Witcher 3: Wild Hunt - Free Next-Gen Update",
+    "total_rating_count": 10
+  },
+  {
+    "id": 170449,
+    "cover": {
+      "id": 265414,
+      "image_id": "co5osm"
+    },
+    "first_release_date": 1435622400,
+    "name": "The Witcher 3: Wild Hunt - New Quest \u0027Where the Cat and Wolf Play...\u0027",
+    "total_rating_count": 8
+  },
+  {
+    "id": 170451,
+    "cover": {
+      "id": 262955,
+      "image_id": "co5mwb"
+    },
+    "first_release_date": 1432598400,
+    "name": "The Witcher 3: Wild Hunt - New Quest \u0027Contract: Missing Miners\u0027",
+    "total_rating_count": 7
+  },
+  {
+    "id": 226413,
+    "cover": {
+      "id": 270594,
+      "image_id": "co5ssi"
+    },
+    "first_release_date": 1434412800,
+    "name": "The Witcher 3: Wild Hunt - New Quest: Scavenger Hunt: Wolf School Gear",
+    "total_rating_count": 5
+  },
+  {
+    "id": 372654,
+    "cover": {
+      "id": 497213,
+      "image_id": "coannh"
+    },
+    "first_release_date": 1760054400,
+    "name": "The Witcher 3: Wild Hunt - Complete Edition: 10th Anniversary Edition",
+    "version_parent": 119402
+  },
+  {
+    "id": 157580,
+    "cover": {
+      "id": 262953,
+      "image_id": "co5mw9"
+    },
+    "first_release_date": 1435017600,
+    "name": "The Witcher 3: Wild Hunt - New Quest \u0027Contract: Skellige\u0027s Most Wanted\u0027",
+    "total_rating_count": 7
+  }
+]

@@ -1,0 +1,60 @@
+services: 
+  postgres:
+    container_name: review-db
+    image: postgres:16.8-alpine3.21
+    restart: no
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    ports:
+      - '5432:5432'
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - review
+    volumes:
+      - postgres:/var/lib/postgresql/data
+        
+  pgadmin:
+    container_name: pg-admin
+    image: dpage/pgadmin4:9.0.0
+    restart: no
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?PGADMIN_PASSWORD is required}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    networks:
+      - review
+    volumes:
+      - pgadmin:/var/lib/pgadmin
+
+  # Development mail capture. The API sends password reset mail to 1025 and the
+  # inbox is at http://localhost:8025; no mail leaves the machine.
+  mailpit:
+    container_name: review-mailpit
+    image: axllent/mailpit:v1.21
+    restart: no
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+    networks:
+      - review
+  
+networks:
+  review: 
+    driver: bridge
+    ipam:
+      config:
+        # Fixed so the API can name the compose network as a trusted proxy.
+        - subnet: 172.28.0.0/24
+        
+volumes:
+  postgres:
+    driver: local
+  pgadmin:
+    driver: local

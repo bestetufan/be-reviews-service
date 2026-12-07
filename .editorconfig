@@ -1,0 +1,8 @@
+root = true
+
+# Project files are edited both by hand and by `dotnet add reference`, and the
+# two disagree: the CLI writes 2-space steps, the IDE writes 4. Pin one style so
+# formatting a project file never produces a whitespace-only diff.
+[*.csproj]
+indent_style = space
+indent_size = 4

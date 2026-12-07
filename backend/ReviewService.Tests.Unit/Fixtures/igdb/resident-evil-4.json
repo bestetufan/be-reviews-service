@@ -1,0 +1,195 @@
+[
+  {
+    "id": 145201,
+    "cover": {
+      "id": 135617,
+      "image_id": "co2wn5"
+    },
+    "first_release_date": 1253145600,
+    "name": "Resident Evil 4 and Resident Evil Code: Veronica X Bundle"
+  },
+  {
+    "id": 20065,
+    "cover": {
+      "id": 550713,
+      "image_id": "cobsxl"
+    },
+    "first_release_date": 1315440000,
+    "name": "Resident Evil 4",
+    "total_rating_count": 223
+  },
+  {
+    "id": 145191,
+    "cover": {
+      "id": 135522,
+      "image_id": "co2wki"
+    },
+    "first_release_date": 1130198400,
+    "name": "Resident Evil 4",
+    "total_rating_count": 190
+  },
+  {
+    "id": 974,
+    "cover": {
+      "id": 135512,
+      "image_id": "co2wk8"
+    },
+    "first_release_date": 1105401600,
+    "name": "Resident Evil 4",
+    "total_rating_count": 1705
+  },
+  {
+    "id": 132181,
+    "cover": {
+      "id": 295056,
+      "image_id": "co6bo0"
+    },
+    "first_release_date": 1679616000,
+    "name": "Resident Evil 4",
+    "total_rating_count": 711
+  },
+  {
+    "id": 172560,
+    "cover": {
+      "id": 185699,
+      "image_id": "co3zab"
+    },
+    "first_release_date": 1634774400,
+    "name": "Resident Evil 4 VR",
+    "total_rating_count": 11
+  },
+  {
+    "id": 250644,
+    "cover": {
+      "id": 354196,
+      "image_id": "co7las"
+    },
+    "first_release_date": 1701993600,
+    "name": "Resident Evil 4: VR Mode"
+  },
+  {
+    "id": 356696,
+    "cover": {
+      "id": 474092,
+      "image_id": "coa5t8"
+    },
+    "first_release_date": 1705708800,
+    "name": "Resident Evil 4: Berserker"
+  },
+  {
+    "id": 262541,
+    "cover": {
+      "id": 325193,
+      "image_id": "co6yx5"
+    },
+    "first_release_date": 1643760000,
+    "name": "Resident Evil 4 HD Project"
+  },
+  {
+    "id": 21533,
+    "cover": {
+      "id": 93761,
+      "image_id": "co20ch"
+    },
+    "first_release_date": 1180569600,
+    "name": "Resident Evil 4: Wii Edition",
+    "total_rating_count": 38
+  },
+  {
+    "id": 284920,
+    "cover": {
+      "id": 600578,
+      "image_id": "cocveq"
+    },
+    "first_release_date": 1707436800,
+    "name": "Resident Evil 4: Gold Edition",
+    "total_rating_count": 2,
+    "version_parent": 132181
+  },
+  {
+    "id": 29145,
+    "cover": {
+      "id": 269091,
+      "image_id": "co5rmr"
+    },
+    "first_release_date": 1616371200,
+    "name": "Resident Evil 4: Otome Edition"
+  },
+  {
+    "id": 227780,
+    "cover": {
+      "id": 272126,
+      "image_id": "co5tz2"
+    },
+    "first_release_date": 1249948800,
+    "name": "Resident Evil 4: Zeebo Edition"
+  },
+  {
+    "id": 130004,
+    "cover": {
+      "id": 133802,
+      "image_id": "co2v8q"
+    },
+    "first_release_date": 1135987200,
+    "name": "Resident Evil 4: Mobile Edition"
+  },
+  {
+    "id": 266717,
+    "cover": {
+      "id": 354195,
+      "image_id": "co7lar"
+    },
+    "first_release_date": 1695254400,
+    "name": "Resident Evil 4: Separate Ways",
+    "total_rating_count": 67
+  },
+  {
+    "id": 266401,
+    "cover": {
+      "id": 330548,
+      "image_id": "co731w"
+    },
+    "first_release_date": 1679529600,
+    "name": "Resident Evil 4: Extra DLC Pack"
+  },
+  {
+    "id": 222557,
+    "cover": {
+      "id": 295053,
+      "image_id": "co6bnx"
+    },
+    "first_release_date": 1679616000,
+    "name": "Resident Evil 4: Deluxe Edition",
+    "version_parent": 132181
+  },
+  {
+    "id": 145054,
+    "cover": {
+      "id": 135056,
+      "image_id": "co2w7k"
+    },
+    "first_release_date": 1131062400,
+    "name": "Resident Evil 4: Limited Edition",
+    "version_parent": 145191
+  },
+  {
+    "id": 41861,
+    "cover": {
+      "id": 135040,
+      "image_id": "co2w74"
+    },
+    "first_release_date": 1130198400,
+    "name": "Resident Evil 4: Premium Edition",
+    "version_parent": 145191
+  },
+  {
+    "id": 242726,
+    "cover": {
+      "id": 293817,
+      "image_id": "co6apl"
+    },
+    "first_release_date": 1680825600,
+    "name": "Resident Evil 4: The Mercenaries",
+    "total_rating_count": 6
+  }
+]

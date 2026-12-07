@@ -1,0 +1,130 @@
+# Development-only layer. Compose merges this file with docker-compose.yml
+# automatically when both sit in the same directory, so `docker compose up -d`
+# from backend/docker starts PostgreSQL, pgAdmin, the API and the frontend.
+# The base file stays the database-only stack; nothing here belongs in a
+# deployment.
+services:
+  api:
+    container_name: review-api
+    image: mcr.microsoft.com/dotnet/sdk:10.0-noble
+    restart: no
+    working_dir: /src
+    # No launch profile: the URL binds every interface so the host can reach
+    # port 5126. A launch profile would pin Kestrel to localhost inside the
+    # container.
+    command: dotnet watch run --project ReviewService.API --no-launch-profile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5126
+      # The API talks to the postgres service, not to localhost.
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=postgres;Username=postgres;Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      - Jwt__Key=${JWT_KEY:?JWT_KEY is required}
+      # Poster search is optional. Forward credentials from the host environment
+      # instead of writing them here; unset means /admin/image-search answers 503.
+      - Tmdb__ApiKey
+      - Tmdb__ReadAccessToken
+      # IGDB uses a Twitch app access token. Forward the pair from the host
+      # environment (or backend/docker/.env); unset means the Games search
+      # answers 503 while the rest of the API keeps working.
+      - Igdb__ClientId=${Igdb__ClientId}
+      - Igdb__ClientSecret=${Igdb__ClientSecret}
+      # Hardcover uses a read:catalog API token. Forward it from the host
+      # environment (or backend/docker/.env); unset means the Books search
+      # answers 503 while the rest of the API keeps working.
+      - Hardcover__ApiToken=${Hardcover__ApiToken}
+      # Bind mounts do not forward inotify events on Windows and macOS, so watch
+      # has to poll or edits made on the host never trigger a reload.
+      - DOTNET_USE_POLLING_FILEWATCHER=true
+      - DOTNET_CLI_TELEMETRY_OPTOUT=1
+      - DOTNET_NOLOGO=1
+      # Profile photos live on a named volume, so a container rebuild does not
+      # lose them. The public base is the address the browser uses, not the
+      # internal `api` service name the Next.js server talks to.
+      - ProfileImages__Directory=/data/profile-images
+      - ProfileImages__PublicBaseUrl=http://localhost:5126
+      # Password reset and activation mail go to Mailpit by default, so the
+      # stack works without credentials. Set the SMTP_* values in
+      # backend/docker/.env to send real mail instead. The link inside the mail
+      # points at the app's published address.
+      - Smtp__Host=${SMTP_HOST:-mailpit}
+      - Smtp__Port=${SMTP_PORT:-1025}
+      - Smtp__Username=${SMTP_USERNAME:-}
+      - Smtp__Password=${SMTP_PASSWORD:-}
+      - Smtp__FromAddress=${SMTP_FROM_ADDRESS:-no-reply@review.local}
+      - Smtp__FromName=${SMTP_FROM_NAME:-Review Service}
+      - Smtp__UseSsl=${SMTP_USE_SSL:-false}
+      - Frontend__BaseUrl=http://localhost:3000
+      # The API is reached through the `app` container, so the peer address is
+      # always the same. Trust the forwarded browser address from the compose
+      # network and partition rate limits on it instead.
+      - ForwardedHeaders__Enabled=true
+      - ForwardedHeaders__ForwardLimit=1
+      - ForwardedHeaders__KnownIPNetworks__0=172.28.0.0/24
+      # Switches the build artifacts to /build (see backend/Directory.Build.props).
+      # Without it the container rewrites the host's obj/ and bin/ with Linux
+      # paths, and an IDE on the host shows the projects as "missing
+      # dependencies" with every file red.
+      - REVIEW_CONTAINER_BUILD=true
+    ports:
+      - '5126:5126'
+    volumes:
+      # The project is edited on the host and built inside the container.
+      - ../:/src
+      # Package cache survives a restart, so only the first start restores.
+      - nuget:/root/.nuget/packages
+      # Build output stays in the container, never in the bind-mounted obj/
+      # and bin/ that the host tooling reads. See backend/Directory.Build.props.
+      - build:/build
+      - profile-images:/data/profile-images
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - review
+
+  app:
+    container_name: review-app
+    # Debian-based image: the Tailwind 4 native binaries are built against
+    # glibc, and the Windows runtime issue in docs/Local-Setup.md disappears.
+    image: node:22-bookworm-slim
+    restart: no
+    working_dir: /app
+    # node_modules and .next live in named volumes, so `npm ci` runs once and a
+    # container build never fights with a host `npm run build` over .next. The
+    # disposable dev output is cleared on startup to avoid stale Turbopack HMR
+    # state surviving `docker compose restart app`.
+    command: sh -c "rm -rf .next/dev && ([ -d node_modules/next ] || npm ci) && npm run dev"
+    environment:
+      # Server-side calls stay inside the compose network; the browser never
+      # talks to the API directly.
+      - API_BASEURI=http://api:5126
+      # The Next server forwards the browser address to the API under this
+      # header, so rate limits follow the visitor instead of the container.
+      - TRUSTED_CLIENT_IP_HEADER=x-forwarded-for
+      # The browser reaches the app through the published host port.
+      - NEXTAUTH_URL=http://localhost:3000
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+    ports:
+      - '3000:3000'
+    volumes:
+      - ../../frontend/review-app:/app
+      - node_modules:/app/node_modules
+      - next:/app/.next
+    depends_on:
+      api:
+        condition: service_started
+    networks:
+      - review
+
+volumes:
+  nuget:
+    driver: local
+  build:
+    driver: local
+  profile-images:
+    driver: local
+  node_modules:
+    driver: local
+  next:
+    driver: local
